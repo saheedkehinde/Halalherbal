@@ -237,8 +237,8 @@ export default function Home() {
             Real stories from real people who've been healed
           </p>
 
-          <div className="w-full mb-12">
-            <Carousel items={testimonialImages} />
+          <div className="w-full mb-12 h-96">
+            <Carousel items={testimonialImages} height="h-96" />
           </div>
 
           <div className="text-center">
