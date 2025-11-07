@@ -1,7 +1,8 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Leaf, CheckCircle, Heart, Package } from 'lucide-react';
 import { Carousel } from '@/components/Carousel';
 import { Button } from '@/components/ui/button';
+import { ContactForm } from '@/components/ContactForm';
 
 export default function Home() {
   const [showContactForm, setShowContactForm] = useState(false);
@@ -32,16 +33,16 @@ export default function Home() {
   };
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="w-full min-h-screen bg-background text-foreground overflow-x-hidden">
       {/* Hero Section */}
-      <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
+      <section className="relative w-full min-h-screen flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 opacity-20">
           <div className="absolute top-10 left-10 text-6xl animate-pulse">🌿</div>
           <div className="absolute bottom-20 right-20 text-5xl animate-pulse delay-1000">🌿</div>
           <div className="absolute top-1/3 right-10 text-4xl animate-pulse delay-500">🌿</div>
         </div>
 
-        <div className="relative z-10 max-w-4xl mx-auto px-4 text-center animate-fade-in">
+        <div className="relative z-10 w-full max-w-4xl mx-auto px-4 text-center animate-fade-in">
           <h1 className="text-5xl md:text-7xl font-bold mb-6 text-accent">
             🌿 Have You Been Completely Freed from Ulcer?
           </h1>
@@ -62,10 +63,10 @@ export default function Home() {
       </section>
 
       {/* About Section */}
-      <section className="py-20 bg-muted/30">
-        <div className="max-w-6xl mx-auto px-4">
+      <section className="w-full py-20 bg-muted/30">
+        <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid md:grid-cols-2 gap-12 items-center">
-            <div>
+            <div className="w-full">
               <h2 className="text-4xl md:text-5xl font-bold mb-8 text-accent">
                 About Halal Herbal
               </h2>
@@ -102,10 +103,13 @@ export default function Home() {
                 🔘 Discover the Science Behind It
               </Button>
             </div>
-            <div className="flex justify-center">
-              <div className="text-center">
-                <div className="text-8xl mb-4">🌿</div>
-                <div className="text-6xl">💊</div>
+            <div className="w-full flex justify-center">
+              <div className="w-full max-w-sm flex justify-center">
+                <img 
+                  src="/natural-herbs.jpg" 
+                  alt="Natural Herbs" 
+                  className="w-full h-auto rounded-lg shadow-lg object-cover"
+                />
               </div>
             </div>
           </div>
@@ -113,17 +117,23 @@ export default function Home() {
       </section>
 
       {/* The Problem Section */}
-      <section className="py-20 bg-accent/10">
-        <div className="max-w-6xl mx-auto px-4">
+      <section className="w-full py-20 bg-accent/10">
+        <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="text-4xl md:text-5xl font-bold mb-12 text-center text-accent">
             The Problem: Why Ulcer Lingers So Long
           </h2>
 
           <div className="grid md:grid-cols-2 gap-12 items-center">
-            <div className="text-center text-6xl">
-              💓
+            <div className="w-full flex justify-center">
+              <div className="w-full max-w-sm">
+                <img 
+                  src="/stomach-pain-relief.jpg" 
+                  alt="Stomach Pain" 
+                  className="w-full h-auto rounded-lg shadow-lg object-cover"
+                />
+              </div>
             </div>
-            <div>
+            <div className="w-full">
               <p className="text-lg mb-6 leading-relaxed">
                 You've taken every recommendation — pharma drugs, unripe plantain, cabbage juice, aloe vera, ginger, fermented pawpaw — yet, the pain always returns.
               </p>
@@ -136,15 +146,15 @@ export default function Home() {
 
               <div className="space-y-4 mb-8">
                 <div className="flex items-start gap-3">
-                  <span className="text-2xl">💢</span>
+                  <span className="text-2xl flex-shrink-0">💢</span>
                   <p className="text-lg">That sharp invisible pain in your chest.</p>
                 </div>
                 <div className="flex items-start gap-3">
-                  <span className="text-2xl">💓</span>
+                  <span className="text-2xl flex-shrink-0">💓</span>
                   <p className="text-lg">That fast heartbeat that mimics a panic attack.</p>
                 </div>
                 <div className="flex items-start gap-3">
-                  <span className="text-2xl">🌙</span>
+                  <span className="text-2xl flex-shrink-0">🌙</span>
                   <p className="text-lg">Those sleepless nights where breathing feels like a struggle.</p>
                 </div>
               </div>
@@ -153,7 +163,7 @@ export default function Home() {
                 What's worse? You start to lose your natural strength. Your muscles weaken. Your memory slips. And those "side effects" become a new battle on their own.
               </p>
 
-              <p className="text-xl font-bold text-accent mb-8">
+              <p className="text-xl font-semibold text-accent mb-8 p-6 bg-white rounded-lg border-l-4 border-accent">
                 It's not your fault. You've been trying to survive. But now, it's time to heal — completely.
               </p>
 
@@ -169,69 +179,73 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Message of Hope Section */}
-      <section className="py-20 bg-gradient-to-r from-accent/5 to-accent/10">
-        <div className="max-w-6xl mx-auto px-4">
-          <h2 className="text-4xl md:text-5xl font-bold mb-12 text-center text-accent">
-            A Message of Hope
-          </h2>
-
+      {/* A Message of Hope Section */}
+      <section className="w-full py-20 bg-muted/30">
+        <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid md:grid-cols-2 gap-12 items-center">
-            <div>
-              <div className="text-8xl text-center mb-8">😊</div>
-            </div>
-            <div>
+            <div className="w-full">
+              <h2 className="text-4xl md:text-5xl font-bold mb-8 text-accent">
+                A Message of Hope
+              </h2>
               <p className="text-lg mb-6 leading-relaxed">
                 Think back to when your ulcer first began — how the pain was smaller, limited to your stomach.
                 Now, it spreads like wildfire: chest, throat, back, even your head.
               </p>
-              <p className="text-lg mb-8 leading-relaxed font-semibold">
+              <p className="text-lg mb-8 leading-relaxed">
                 It's as if your body is crying out, "Enough!"
               </p>
               <p className="text-lg mb-8 leading-relaxed">
                 And it's right. You weren't created to live on medication forever.
               </p>
 
-              <div className="bg-white rounded-lg p-6 mb-8 shadow-lg">
-                <p className="text-lg leading-relaxed">
-                  <span className="font-bold text-accent">This is where the Halal Herbal Ulcer Cure Powder changes the story.</span>
-                </p>
-                <p className="text-lg mt-4 leading-relaxed">
-                  Unlike drugs that only silence symptoms, this blend penetrates deep, slicing through the real culprits (like H. pylori bacteria), healing the wound from the root, and protecting your stomach lining from further attack.
-                </p>
-              </div>
+              <p className="text-lg mb-8 leading-relaxed font-semibold text-accent">
+                This is where the Halal Herbal Ulcer Cure Powder changes the story.
+              </p>
+
+              <p className="text-lg mb-8 leading-relaxed">
+                Unlike drugs that only silence symptoms, this blend penetrates deep, slicing through the real culprits (like H. pylori bacteria), healing the wound from the root, and protecting your stomach lining from further attack.
+              </p>
 
               <Button
                 size="lg"
                 className="bg-accent hover:bg-accent/90 text-white px-8 py-6 text-lg rounded-full shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105"
                 onClick={() => setShowContactForm(true)}
               >
-                🛒 Order Now
+                🛒 Yes, I'm Ready to Be Completely Healed
               </Button>
+            </div>
+            <div className="w-full flex justify-center">
+              <div className="w-full max-w-sm">
+                <img 
+                  src="/healing-wellness.jpg" 
+                  alt="Healing and Wellness" 
+                  className="w-full h-auto rounded-lg shadow-lg object-cover"
+                />
+              </div>
             </div>
           </div>
         </div>
       </section>
 
       {/* Testimonials Section */}
-      <section className="py-20 bg-muted/30">
-        <div className="max-w-6xl mx-auto px-4">
+      <section className="w-full py-20 bg-accent/10">
+        <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="text-4xl md:text-5xl font-bold mb-4 text-center text-accent">
             Testimonial Highlights
           </h2>
           <p className="text-center text-lg text-muted-foreground mb-12">
-            Real stories from real people who've experienced the transformation
+            Real stories from real people who've been healed
           </p>
 
-          <div className="h-96 md:h-[500px] mb-12">
-            <Carousel items={testimonialImages} autoPlay={true} autoPlayInterval={4000} />
+          <div className="w-full mb-12">
+            <Carousel items={testimonialImages} />
           </div>
 
           <div className="text-center">
             <Button
               size="lg"
               className="bg-accent hover:bg-accent/90 text-white px-8 py-6 text-lg rounded-full shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105"
-              onClick={() => setShowContactForm(true)}
+              onClick={handleWhatsAppClick}
             >
               🔘 Join the 80+ Nigerians Who Are Now Ulcer-Free
             </Button>
@@ -240,34 +254,24 @@ export default function Home() {
       </section>
 
       {/* Closing CTA Section */}
-      <section className="py-20 bg-accent text-white">
-        <div className="max-w-4xl mx-auto px-4 text-center">
-          <h2 className="text-4xl md:text-5xl font-bold mb-8">
+      <section className="w-full py-20 bg-gradient-to-r from-accent to-accent/90">
+        <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <h2 className="text-4xl md:text-5xl font-bold mb-8 text-white">
             You've suffered long enough
           </h2>
-          <p className="text-xl md:text-2xl mb-6 leading-relaxed">
-            Pain, anxiety, sleepless nights.
+          <p className="text-xl md:text-2xl mb-8 text-white/90 leading-relaxed">
+            Pain, anxiety, sleepless nights — you can end it today.
           </p>
-          <p className="text-xl md:text-2xl mb-8 leading-relaxed">
-            You can end it today.
+          <p className="text-xl md:text-2xl font-semibold mb-12 text-white">
+            The Ulcer Cure Powder costs just ₦9,000 — not ₦25,000 or ₦15,000 — yet it delivers root-level healing and restores your energy naturally.
           </p>
-
-          <div className="bg-white/20 rounded-lg p-8 mb-12 backdrop-blur-sm">
-            <p className="text-2xl md:text-3xl font-bold mb-4">
-              ₦9,000
-            </p>
-            <p className="text-lg mb-4">
-              The Ulcer Cure Powder costs just ₦9,000 — not ₦25,000 or ₦15,000 — yet it delivers root-level healing and restores your energy naturally.
-            </p>
-          </div>
-
-          <p className="text-2xl font-bold mb-12">
+          <p className="text-2xl font-bold mb-12 text-white">
             Stop managing the pain. Start curing it.
           </p>
 
           <Button
             size="lg"
-            className="bg-white text-accent hover:bg-gray-100 px-8 py-6 text-lg rounded-full shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105"
+            className="bg-white hover:bg-white/90 text-accent px-8 py-6 text-lg rounded-full shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105"
             onClick={() => setShowContactForm(true)}
           >
             🛒 Yes, I'm Ready to Be Completely Healed
@@ -277,43 +281,20 @@ export default function Home() {
 
       {/* Contact Form Modal */}
       {showContactForm && (
-        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4 backdrop-blur-sm">
-          <div className="bg-white rounded-lg max-w-md w-full p-8 shadow-2xl animate-fade-in">
-            <h3 className="text-2xl font-bold mb-6 text-accent">Get Started Today</h3>
-
-            <div className="space-y-4 mb-6">
-              <Button
-                onClick={handleWhatsAppClick}
-                className="w-full bg-green-500 hover:bg-green-600 text-white py-3 rounded-lg flex items-center justify-center gap-2 transition-all duration-200"
+        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
+          <div className="bg-white rounded-lg shadow-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+            <div className="p-6 border-b border-gray-200 flex justify-between items-center">
+              <h3 className="text-2xl font-bold text-accent">Get Your Ulcer Cure Powder</h3>
+              <button
+                onClick={() => setShowContactForm(false)}
+                className="text-gray-500 hover:text-gray-700 text-2xl"
               >
-                💬 Chat on WhatsApp
-              </Button>
-
-              <Button
-                onClick={() => {
-                  window.location.href = 'mailto:halalherbal93@gmail.com?subject=Ulcer Cure Powder Inquiry';
-                }}
-                className="w-full bg-accent hover:bg-accent/90 text-white py-3 rounded-lg flex items-center justify-center gap-2 transition-all duration-200"
-              >
-                📧 Send Email
-              </Button>
-
-              <Button
-                onClick={() => {
-                  window.location.href = 'tel:08137446923';
-                }}
-                className="w-full bg-blue-500 hover:bg-blue-600 text-white py-3 rounded-lg flex items-center justify-center gap-2 transition-all duration-200"
-              >
-                📞 Call Now
-              </Button>
+                ×
+              </button>
             </div>
-
-            <button
-              onClick={() => setShowContactForm(false)}
-              className="w-full py-2 text-muted-foreground hover:text-foreground transition-colors"
-            >
-              Close
-            </button>
+            <div className="p-6">
+              <ContactForm onClose={() => setShowContactForm(false)} />
+            </div>
           </div>
         </div>
       )}
