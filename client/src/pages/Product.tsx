@@ -32,7 +32,7 @@ export default function Product() {
   const [showContactForm, setShowContactForm] = useState(false);
 
   const handleWhatsAppClick = () => {
-    const phoneNumber = '08137446923';
+    const phoneNumber = '08160093414';
     const message = encodeURIComponent('Hello, I am interested in the Ulcer Cure Powder. Please tell me more about it.');
     window.open(`https://wa.me/${phoneNumber}?text=${message}`, '_blank');
   };
@@ -98,7 +98,7 @@ export default function Product() {
             </div>
             <div className="w-full space-y-6">
               <div className="flex items-start gap-4">
-                <CheckCircle className="text-accent flex-shrink-0 mt-1" size={28} />
+                <CheckCircle className="text-accent shrink-0 mt-1" size={28} />
                 <div>
                   <h3 className="text-xl font-bold text-accent mb-2">Heals from the Root</h3>
                   <p className="text-lg text-muted-foreground">Attacks ulcer-causing bacteria (H. pylori) directly.</p>
@@ -106,7 +106,7 @@ export default function Product() {
               </div>
 
               <div className="flex items-start gap-4">
-                <CheckCircle className="text-accent flex-shrink-0 mt-1" size={28} />
+                <CheckCircle className="text-accent shrink-0 mt-1" size={28} />
                 <div>
                   <h3 className="text-xl font-bold text-accent mb-2">Protects Your Lining</h3>
                   <p className="text-lg text-muted-foreground">Shields your stomach and intestines from acid burns.</p>
@@ -114,7 +114,7 @@ export default function Product() {
               </div>
 
               <div className="flex items-start gap-4">
-                <CheckCircle className="text-accent flex-shrink-0 mt-1" size={28} />
+                <CheckCircle className="text-accent shrink-0 mt-1" size={28} />
                 <div>
                   <h3 className="text-xl font-bold text-accent mb-2">Restores Strength</h3>
                   <p className="text-lg text-muted-foreground">Rebuilds your immunity and energy.</p>

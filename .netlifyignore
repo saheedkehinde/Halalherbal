@@ -1,0 +1,35 @@
+# Ignore backend completely
+server/
+drizzle/
+*.sql
+db.ts
+storage.ts
+routers.ts
+
+# Ignore development files
+.qodo/
+patches/
+*.bak
+todo.md
+
+# Ignore database files
+*.db
+*.sqlite
+*.sqlite3
+
+# Ignore environment files (except what's needed)
+.env.local
+.env.*.local
+
+# Ignore test files
+vitest.config.ts
+*.test.ts
+*.test.tsx
+*.spec.ts
+*.spec.tsx
+
+# Ignore build artifacts for backend
+dist/
+
+# Keep only frontend in deployment
+# The publish directory "dist" is created by "npm run build:client"

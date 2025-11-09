@@ -11,7 +11,6 @@ export const ContactForm: React.FC<ContactFormProps> = ({ onClose }) => {
     name: '',
     phone: '',
     location: '',
-    preferredOption: 'whatsapp',
     message: '',
   });
 
@@ -31,38 +30,28 @@ export const ContactForm: React.FC<ContactFormProps> = ({ onClose }) => {
     setIsSubmitting(true);
 
     try {
-      // Send email notification to the business
-      const emailResponse = await fetch('/api/send-email', {
+      const response = await fetch('https://formspree.io/f/meovjnkw', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
-          to: 'halalherbal93@gmail.com',
-          subject: `New Enquiry from ${formData.name}`,
-          message: `
-            New Customer Enquiry:
-            
-            Name: ${formData.name}
-            Phone: ${formData.phone}
-            Location: ${formData.location}
-            Preferred Option: ${formData.preferredOption}
-            Message: ${formData.message}
-          `,
+          name: formData.name,
+          phone: formData.phone,
+          location: formData.location,
+          message: formData.message,
         }),
       });
 
-      if (emailResponse.ok) {
+      if (response.ok) {
         setSubmitStatus('success');
         setFormData({
           name: '',
           phone: '',
           location: '',
-          preferredOption: 'whatsapp',
           message: '',
         });
 
-        // Auto-close after 2 seconds
         setTimeout(() => {
           onClose?.();
         }, 2000);
@@ -78,11 +67,8 @@ export const ContactForm: React.FC<ContactFormProps> = ({ onClose }) => {
   };
 
   const handleWhatsAppDirect = () => {
-    const phoneNumber = '08137446923';
-    const message = encodeURIComponent(
-      `Hello, I'm interested in the Ulcer Cure Powder.\n\nName: ${formData.name}\nPhone: ${formData.phone}\nLocation: ${formData.location}\n\nMessage: ${formData.message}`
-    );
-    window.open(`https://wa.me/${phoneNumber}?text=${message}`, '_blank');
+    const whatsappLink = 'https://wa.link/nf56f9';
+    window.open(whatsappLink, '_blank');
   };
 
   return (
@@ -111,8 +97,8 @@ export const ContactForm: React.FC<ContactFormProps> = ({ onClose }) => {
               value={formData.name}
               onChange={handleChange}
               required
-              className="w-full px-4 py-3 border-2 border-accent/30 rounded-lg focus:border-accent focus:outline-none transition-colors"
-              placeholder="e.g., John Doe"
+              placeholder="Enter your full name"
+              className="w-full px-4 py-2 bg-background border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-accent"
             />
           </div>
 
@@ -127,14 +113,14 @@ export const ContactForm: React.FC<ContactFormProps> = ({ onClose }) => {
               value={formData.phone}
               onChange={handleChange}
               required
-              className="w-full px-4 py-3 border-2 border-accent/30 rounded-lg focus:border-accent focus:outline-none transition-colors"
-              placeholder="e.g., 08137446923"
+              placeholder="Enter your phone number"
+              className="w-full px-4 py-2 bg-background border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-accent"
             />
           </div>
 
           <div>
             <label htmlFor="location" className="block text-sm font-semibold text-accent mb-2">
-              Location *
+              Location
             </label>
             <input
               type="text"
@@ -142,80 +128,56 @@ export const ContactForm: React.FC<ContactFormProps> = ({ onClose }) => {
               name="location"
               value={formData.location}
               onChange={handleChange}
-              required
-              className="w-full px-4 py-3 border-2 border-accent/30 rounded-lg focus:border-accent focus:outline-none transition-colors"
-              placeholder="e.g., Lagos, Nigeria"
+              placeholder="Enter your location"
+              className="w-full px-4 py-2 bg-background border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-accent"
             />
           </div>
 
           <div>
-            <label htmlFor="preferredOption" className="block text-sm font-semibold text-accent mb-2">
-              Preferred Contact Method *
-            </label>
-            <select
-              id="preferredOption"
-              name="preferredOption"
-              value={formData.preferredOption}
-              onChange={handleChange}
-              className="w-full px-4 py-3 border-2 border-accent/30 rounded-lg focus:border-accent focus:outline-none transition-colors"
-            >
-              <option value="whatsapp">WhatsApp</option>
-              <option value="email">Email</option>
-              <option value="phone">Phone Call</option>
-              <option value="pickup">Pickup in Lagos</option>
-            </select>
-          </div>
-
-          <div>
             <label htmlFor="message" className="block text-sm font-semibold text-accent mb-2">
-              Message (Optional)
+              Message *
             </label>
             <textarea
               id="message"
               name="message"
               value={formData.message}
               onChange={handleChange}
-              rows={4}
-              className="w-full px-4 py-3 border-2 border-accent/30 rounded-lg focus:border-accent focus:outline-none transition-colors resize-none"
-              placeholder="Tell us about your condition or any questions..."
+              required
+              placeholder="Tell us about your inquiry"
+              rows={5}
+              className="w-full px-4 py-2 bg-background border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-accent resize-none"
             />
           </div>
 
-          {submitStatus === 'error' && (
-            <div className="bg-red-50 border-2 border-red-200 text-red-700 px-4 py-3 rounded-lg">
-              <p className="font-semibold">Error submitting form</p>
-              <p className="text-sm">Please try again or contact us directly via WhatsApp.</p>
-            </div>
-          )}
-
-          <div className="flex flex-col sm:flex-row gap-4">
+          <div className="flex gap-4">
             <Button
               type="submit"
               disabled={isSubmitting}
-              className="flex-1 bg-accent hover:bg-accent/90 text-white px-6 py-3 rounded-lg font-semibold transition-all duration-300 flex items-center justify-center gap-2"
+              className="flex-1 bg-accent hover:bg-accent/90 text-background font-semibold"
             >
               {isSubmitting ? (
                 <>
-                  <Loader2 size={20} className="animate-spin" />
-                  Submitting...
+                  <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                  Sending...
                 </>
               ) : (
-                '📨 Submit My Enquiry'
+                'Send Enquiry'
               )}
             </Button>
-
             <Button
               type="button"
               onClick={handleWhatsAppDirect}
-              className="flex-1 bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded-lg font-semibold transition-all duration-300"
+              className="flex-1 bg-green-600 hover:bg-green-700 text-white font-semibold"
             >
-              💬 Chat on WhatsApp
+              Chat on WhatsApp
             </Button>
           </div>
 
-          <p className="text-xs text-muted-foreground text-center">
-            * Required fields. We respect your privacy and will only use your information to contact you about your order.
-          </p>
+          {submitStatus === 'error' && (
+            <div className="p-3 bg-red-100 border border-red-400 text-red-700 rounded-lg text-sm">
+              Failed to send your enquiry. Please try again or contact us via WhatsApp.
+            </div>
+          )}
         </form>
       )}
     </div>

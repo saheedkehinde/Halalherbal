@@ -1,13 +1,24 @@
 import { useState } from 'react';
-import { Leaf, CheckCircle, Heart, Package } from 'lucide-react';
+import { Leaf, CheckCircle, Package } from 'lucide-react';
 import { Carousel } from '@/components/Carousel';
 import { Button } from '@/components/ui/button';
 import { ContactForm } from '@/components/ContactForm';
+import { Link } from 'wouter';
+
+interface TestimonialImage {
+  id: string;
+  image: string;
+  alt: string;
+}
+
+interface ContactFormProps {
+  onClose: () => void;
+}
 
 export default function Home() {
-  const [showContactForm, setShowContactForm] = useState(false);
+  const [showContactForm, setShowContactForm] = useState<boolean>(false);
 
-  const testimonialImages = [
+  const testimonialImages: TestimonialImage[] = [
     { id: '1', image: '/testimonials/IMG-20251027-WA0181.jpg', alt: 'Testimonial 1' },
     { id: '2', image: '/testimonials/IMG-20251027-WA0182.jpg', alt: 'Testimonial 2' },
     { id: '3', image: '/testimonials/IMG-20251027-WA0183.jpg', alt: 'Testimonial 3' },
@@ -27,9 +38,13 @@ export default function Home() {
   ];
 
   const handleWhatsAppClick = () => {
-    const phoneNumber = '08137446923';
-    const message = encodeURIComponent('Hello, I am interested in the Ulcer Cure Powder. Please tell me more about it.');
-    window.open(`https://wa.me/${phoneNumber}?text=${message}`, '_blank');
+    try {
+      const phoneNumber = '08137446923';
+      const message = encodeURIComponent('Hello, I am interested in the Ulcer Cure Powder. Please tell me more about it.');
+      window.open(`https://wa.me/${phoneNumber}?text=${message}`, '_blank');
+    } catch (error) {
+      console.error('Error opening WhatsApp:', error);
+    }
   };
 
   return (
@@ -52,13 +67,14 @@ export default function Home() {
           <p className="text-xl md:text-2xl font-semibold mb-12 text-accent">
             Your relief story can begin today.
           </p>
-          <Button
-            size="lg"
-            className="bg-accent hover:bg-accent/90 text-white px-8 py-6 text-lg rounded-full shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105"
-            onClick={() => setShowContactForm(true)}
-          >
-            🛒 Show Me the Ulcer Cure Powder →
-          </Button>
+          <Link to="/product">
+            <Button
+              size="lg"
+              className="bg-accent hover:bg-accent/90 text-white px-8 py-6 text-lg rounded-full shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105"
+            >
+              🛒 Show Me the Ulcer Cure Powder →
+            </Button>
+          </Link>
         </div>
       </section>
 
@@ -95,13 +111,15 @@ export default function Home() {
                 </div>
               </div>
 
-              <Button
-                variant="outline"
-                size="lg"
-                className="mt-8 border-accent text-accent hover:bg-accent hover:text-white"
-              >
-                🔘 Discover the Science Behind It
-              </Button>
+              <Link to="/product">
+                <Button
+                  variant="outline"
+                  size="lg"
+                  className="mt-8 border-accent text-accent hover:bg-accent hover:text-white"
+                >
+                  🔘 Discover the Science Behind It
+                </Button>
+              </Link>
             </div>
             <div className="w-full flex justify-center">
               <div className="w-full max-w-sm flex justify-center">
@@ -167,13 +185,15 @@ export default function Home() {
                 It's not your fault. You've been trying to survive. But now, it's time to heal — completely.
               </p>
 
-              <Button
-                variant="outline"
-                size="lg"
-                className="border-accent text-accent hover:bg-accent hover:text-white"
-              >
-                🔘 See What Makes Our Formula Different →
-              </Button>
+              <Link to="/product">
+                <Button
+                  variant="outline"
+                  size="lg"
+                  className="border-accent text-accent hover:bg-accent hover:text-white"
+                >
+                  🔘 See What Makes Our Formula Different →
+                </Button>
+              </Link>
             </div>
           </div>
         </div>
@@ -206,13 +226,14 @@ export default function Home() {
                 Unlike drugs that only silence symptoms, this blend penetrates deep, slicing through the real culprits (like H. pylori bacteria), healing the wound from the root, and protecting your stomach lining from further attack.
               </p>
 
-              <Button
-                size="lg"
-                className="bg-accent hover:bg-accent/90 text-white px-8 py-6 text-lg rounded-full shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105"
-                onClick={() => setShowContactForm(true)}
-              >
-                🛒 Yes, I'm Ready to Be Completely Healed
-              </Button>
+              <Link to="/product">
+                <Button
+                  size="lg"
+                  className="bg-accent hover:bg-accent/90 text-white px-8 py-6 text-lg rounded-full shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105"
+                >
+                  🛒 Yes, I'm Ready to Be Completely Healed
+                </Button>
+              </Link>
             </div>
             <div className="w-full flex justify-center">
               <div className="w-full max-w-sm">
@@ -242,13 +263,14 @@ export default function Home() {
           </div>
 
           <div className="text-center">
-            <Button
-              size="lg"
-              className="bg-accent hover:bg-accent/90 text-white px-8 py-6 text-lg rounded-full shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105"
-              onClick={handleWhatsAppClick}
-            >
-              🔘 Join the 80+ Nigerians Who Are Now Ulcer-Free
-            </Button>
+            <Link to="/product">
+              <Button
+                size="lg"
+                className="bg-accent hover:bg-accent/90 text-white px-8 py-6 text-lg rounded-full shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105"
+              >
+                🔘 Join the 80+ Nigerians Who Are Now Ulcer-Free
+              </Button>
+            </Link>
           </div>
         </div>
       </section>
@@ -269,13 +291,14 @@ export default function Home() {
             Stop managing the pain. Start curing it.
           </p>
 
-          <Button
-            size="lg"
-            className="bg-white hover:bg-white/90 text-accent px-8 py-6 text-lg rounded-full shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105"
-            onClick={() => setShowContactForm(true)}
-          >
-            🛒 Yes, I'm Ready to Be Completely Healed
-          </Button>
+          <Link to="/product">
+            <Button
+              size="lg"
+              className="bg-white hover:bg-white/90 text-accent px-8 py-6 text-lg rounded-full shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105"
+            >
+              🛒 Yes, I'm Ready to Be Completely Healed
+            </Button>
+          </Link>
         </div>
       </section>
 
@@ -288,6 +311,7 @@ export default function Home() {
               <button
                 onClick={() => setShowContactForm(false)}
                 className="text-gray-500 hover:text-gray-700 text-2xl"
+                aria-label="Close modal"
               >
                 ×
               </button>
